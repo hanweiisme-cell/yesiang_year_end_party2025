@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鈺祥企業2025年尾牙生肖挑戰</title>
+    <style>
+        /* --- 全域設定 --- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #ff9800;
+            --secondary-color: #d84315;
+            --highlight-color: #00e5ff; 
+            --bg-gradient: radial-gradient(circle, #fff3e0 0%, #ff6f00 100%);
+        }
+        body {
+            font-family: 'Microsoft JhengHei', sans-serif;
+            background-image: var(--bg-gradient);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            color: #333;
+            user-select: none;
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-shadow: 4px 4px 0px var(--secondary-color), 8px 8px 15px rgba(0,0,0,0.4);
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        /* --- 儀表板區域 --- */
+        .dashboard {
+            display: flex;
+            gap: 50px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 60px;
+            border-radius: 60px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            border: 5px solid var(--primary-color);
+        }
+
+        .timer-box {
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .timer-label {
+            font-size: 1.2rem;
+            color: #555;
+            font-weight: bold;
+            margin-bottom: 0px;
+        }
+
+        .timer-value {
+            font-size: 3.8rem;
+            font-weight: 900;
+            color: var(--secondary-color);
+            font-family: 'Impact', 'Arial Black', monospace;
+            line-height: 1.1;
+        }
+
+        /* --- 題目顯示區域 (Grid) --- */
+        .question-container {
+            background: rgba(255, 255, 255, 0.9);
+            width: 95%;
+            max-width: 1000px;
+            height: 380px; 
+            border-radius: 30px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 15px;
+            
+            padding: 25px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4), inset 0 0 30px rgba(255, 255, 255, 0.5);
+            border: 8px solid var(--secondary-color);
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        /* 換題閃爍動畫 */
+        .flash-effect { animation: flash 0.1s ease-out; }
+        @keyframes flash {
+            0% { filter: brightness(1); }
+            50% { filter: brightness(2) contrast(0.5); background-color: #fff; }
+            100% { filter: brightness(1); }
+        }
+
+        /* Intro 倒數動畫 */
+        .intro-countdown {
+            grid-column: 1 / -1;
+            align-self: center;
+            justify-self: center;
+            font-size: 8rem;
+            font-weight: 900;
+            color: var(--secondary-color);
+            animation: zoomIn 0.8s infinite alternate;
+        }
+        @keyframes zoomIn {
+            from { transform: scale(1); }
+            to { transform: scale(1.2); }
+        }
+
+        /* --- 生肖單項 --- */
+        .zodiac-item {
+            font-size: 5.5rem;
+            width: 100%; height: 100%; margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 20px;
+            border: 6px solid transparent; 
+            opacity: 0.25; 
+            filter: grayscale(90%);
+            transition: none; 
+        }
+
+        /* 觀察期間 */
+        .zodiac-item.preview {
+            opacity: 0.8;
+            filter: grayscale(10%);
+        }
+
+        /* 激活狀態 (藍框) */
+        .zodiac-item.active {
+            opacity: 1;
+            filter: grayscale(0%);
+            border-color: var(--highlight-color);
+            background-color: rgba(0, 229, 255, 0.2);
+            transform: scale(1.15); 
+            box-shadow: 0 0 40px var(--highlight-color), inset 0 0 10px var(--highlight-color);
+            z-index: 10;
+        }
+
+        /* --- 按鈕區域 --- */
+        .controls { display: flex; gap: 40px; z-index: 20; }
+
+        button {
+            padding: 15px 60px;
+            font-size: 2rem;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: 900;
+            transition: all 0.1s;
+            box-shadow: 0 8px 0px #b71c1c, 0 15px 20px rgba(0,0,0,0.3);
+            text-transform: uppercase;
+        }
+        button:active { transform: translateY(8px); box-shadow: 0 0px 0px #b71c1c, 0 5px 10px rgba(0,0,0,0.3); }
+
+        #btn-start { background-color: #4CAF50; color: white; box-shadow: 0 8px 0px #2E7D32, 0 15px 20px rgba(0,0,0,0.3);}
+        #btn-start:active { box-shadow: 0 0px 0px #2E7D32, 0 5px 10px rgba(0,0,0,0.3);}
+        #btn-reset { background-color: #d32f2f; color: white; padding: 15px 40px; font-size: 1.5rem; box-shadow: 0 8px 0px #8d1414, 0 15px 20px rgba(0,0,0,0.3);}
+        #btn-reset:active { box-shadow: 0 0px 0px #8d1414, 0 5px 10px rgba(0,0,0,0.3);}
+
+        /* --- 遊戲結束視窗 --- */
+        #game-over-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            color: white;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+        #game-over-modal h2 { font-size: 8rem; color: #ffeb3b; margin: 0; text-shadow: 0 0 40px red; }
+        #game-over-modal p { font-size: 3rem; margin-top: 20px; }
+
+        /* --- 進度條 --- */
+        .progress-bar-container {
+            width: 95%;
+            max-width: 1000px;
+            height: 20px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            border: 3px solid white;
+        }
+
+        #question-progress {
+            height: 100%;
+            width: 100%;
+            background-color: #ffeb3b; 
+            transition: width 0.05s linear;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="bgm.mp3" type="audio/mpeg">
+    </audio>
+
+    <h1>🔥 鈺祥企業2025年尾牙12生肖挑戰極速反應賽 🔥</h1>
+
+    <div class="dashboard">
+        <div class="timer-box">
+            <div class="timer-label">總剩餘時間</div>
+            <div class="timer-value" id="total-timer">01:08</div>
+        </div>
+        <div class="timer-box">
+            <div class="timer-label">本題倒數</div>
+            <div class="timer-value" id="question-timer">--</div>
+        </div>
+    </div>
+
+    <div class="progress-bar-container">
+        <div id="question-progress"></div>
+    </div>
+
+    <div class="question-container" id="display-area">
+        <h2 style="color: #666; font-size: 2.5rem; text-align: center; grid-column: 1 / -1; align-self: center; line-height: 1.6;">
+            <span style="color: #d84315; font-size: 3rem; font-weight: 900;">🔥 尾牙神反應大考驗 🔥</span><br>
+            拒絕當「慢半拍」！<br>
+            考驗你的 <span style="background: #fff3e0; padding: 0 10px; border-radius: 10px;">動態視力</span> 與 <span style="background: #fff3e0; padding: 0 10px; border-radius: 10px;">嘴速極限</span><br>
+            看到什麼唸什麼，絕不吃螺絲！
+        </h2>
+    </div>
+
+    <div class="controls">
+        <button id="btn-start" onclick="startGame()">開始挑戰</button>
+        <button id="btn-reset" onclick="resetGame()">重置</button>
+    </div>
+
+    <div id="game-over-modal">
+        <h2>🎉 時間到 🎉</h2>
+        <p>趕快統計分數！</p>
+        <button onclick="resetGame()" style="background: white; color: #d32f2f; margin-top: 50px; font-size: 1.8rem; padding: 15px 50px; box-shadow: none; border-radius: 15px;">重新開始</button>
+    </div>
+
+    <script>
+        const zodiacs = ['🐀', '🐂', '🐯', '🐇', '🐉', '🐍', '🐎', '🐐', '🐒', '🐓', '🐕', '🐷'];
+        
+        // --- 節奏音樂版參數設定 (68秒) ---
+        const TOTAL_GAME_TIME_SECONDS = 68; // 總長 68秒
+        const INTRO_TIME = 3;               // 開頭緩衝 3秒 (Ready Go!)
+        // 剩餘 65秒 / 10題 = 6.5秒
+        const QUESTION_FULL_TIME = 6.5;     
+        const PREVIEW_TIME = 3.5;           // 觀察 3.5秒
+        const ACTION_TIME = 3.0;            // 挑戰 3.0秒
+        const MAX_QUESTIONS = 10;           // 固定 10 題
+
+        let totalTimeLeft = TOTAL_GAME_TIME_SECONDS;
+        let questionTimeLeft = QUESTION_FULL_TIME;
+        let isPlaying = false;
+        let questionCount = 0; 
+
+        // 計時器
+        let timerTotal = null;
+        let timerQuestion = null;
+        let introTimeout = null;
+
+        // DOM
+        const totalTimerEl = document.getElementById('total-timer');
+        const questionTimerEl = document.getElementById('question-timer');
+        const displayArea = document.getElementById('display-area');
+        const btnStart = document.getElementById('btn-start');
+        const progressBar = document.getElementById('question-progress');
+        const gameOverModal = document.getElementById('game-over-modal');
+        const bgMusic = document.getElementById('bg-music');
+
+        bgMusic.volume = 0.5;
+
+        function playMusic() {
+            bgMusic.currentTime = 0;
+            bgMusic.play().catch(e => console.log("等待互動"));
+        }
+        function stopMusic() {
+            bgMusic.pause();
+            bgMusic.currentTime = 0;
+        }
+
+        // --- 遊戲主流程 ---
+        function startGame() {
+            if(isPlaying) return;
+            isPlaying = true;
+            questionCount = 0; 
+            
+            btnStart.style.display = 'none';
+            gameOverModal.style.display = 'none';
+            playMusic();
+
+            // 啟動總計時
+            timerTotal = setInterval(() => {
+                totalTimeLeft--;
+                updateTotalTimerDisplay();
+                if (totalTimeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+
+            // 執行 3秒 Intro
+            runIntro();
+        }
+
+        function runIntro() {
+            displayArea.innerHTML = '<div class="intro-countdown">準備...</div>';
+            
+            // 簡單倒數視覺效果
+            let count = 3;
+            const introInterval = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    // 這裡可以加倒數數字，目前維持 "準備..." 配合音樂
+                } else {
+                    clearInterval(introInterval);
+                }
+            }, 1000);
+
+            // 3秒後正式進入第一題
+            introTimeout = setTimeout(() => {
+                nextQuestion();
+            }, INTRO_TIME * 1000);
+        }
+
+        function nextQuestion() {
+            if (!isPlaying) return;
+
+            // 確保只跑 10 題
+            if (questionCount >= MAX_QUESTIONS) {
+                return;
+            }
+            questionCount++;
+
+            if (timerQuestion) clearInterval(timerQuestion);
+
+            // 換題閃爍
+            displayArea.classList.remove('flash-effect');
+            void displayArea.offsetWidth; 
+            displayArea.classList.add('flash-effect');
+
+            questionTimeLeft = QUESTION_FULL_TIME;
+            updateQuestionDisplay();
+
+            // 產生題目
+            displayArea.innerHTML = '';
+            const zodiacElements = [];
+            for (let i = 0; i < 8; i++) {
+                const randomIndex = Math.floor(Math.random() * zodiacs.length);
+                const div = document.createElement('div');
+                div.classList.add('zodiac-item');
+                div.classList.add('preview'); // 預覽狀態
+                div.textContent = zodiacs[randomIndex];
+                displayArea.appendChild(div);
+                zodiacElements.push(div);
+            }
+
+            // 啟動單題高頻計時器 (每 30ms 更新)
+            let startTime = Date.now();
+            
+            timerQuestion = setInterval(() => {
+                // 精確計算經過時間
+                let elapsed = (Date.now() - startTime) / 1000;
+                let remaining = QUESTION_FULL_TIME - elapsed;
+
+                // 顯示整數秒數
+                let displaySec = Math.ceil(remaining);
+                if (displaySec < 0) displaySec = 0;
+                questionTimerEl.textContent = (displaySec < 10 ? "0" : "") + displaySec;
+
+                // --- 階段控制邏輯 ---
+                
+                // 階段 A: 觀察期 (前 3.5 秒)
+                if (remaining > ACTION_TIME) {
+                    progressBar.style.backgroundColor = "#ffeb3b"; // 黃色
+                    let percent = (remaining / QUESTION_FULL_TIME) * 100;
+                    progressBar.style.width = percent + "%";
+                } 
+                // 階段 B: 動作期 (後 3.0 秒)
+                else {
+                    progressBar.style.backgroundColor = "#4caf50"; // 綠色
+                    if (remaining <= 1) progressBar.style.backgroundColor = "#d32f2f"; // 最後變紅
+
+                    zodiacElements.forEach(el => el.classList.remove('preview'));
+
+                    let actionElapsed = elapsed - PREVIEW_TIME;
+                    let highlightIndex = Math.floor((actionElapsed / ACTION_TIME) * 8);
+                    highlightIndex = Math.min(highlightIndex, 7);
+                    
+                    zodiacElements.forEach(el => el.classList.remove('active'));
+                    if (highlightIndex >= 0 && highlightIndex < 8) {
+                        zodiacElements[highlightIndex].classList.add('active');
+                    }
+
+                    let percent = (remaining / QUESTION_FULL_TIME) * 100;
+                    progressBar.style.width = percent + "%";
+                }
+
+                // 時間到 -> 下一題
+                if (remaining <= 0) {
+                    if (isPlaying) {
+                        nextQuestion();
+                    }
+                }
+
+            }, 30); 
+        }
+
+        function updateTotalTimerDisplay() {
+            const minutes = Math.floor(totalTimeLeft / 60);
+            const seconds = totalTimeLeft % 60;
+            totalTimerEl.textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function updateQuestionDisplay() {
+            let displaySec = Math.ceil(questionTimeLeft);
+            questionTimerEl.textContent = (displaySec < 10 ? "0" : "") + displaySec;
+        }
+
+        function endGame() {
+            isPlaying = false;
+            clearInterval(timerTotal);
+            if (timerQuestion) clearInterval(timerQuestion);
+            if (introTimeout) clearTimeout(introTimeout);
+            stopMusic();
+            
+            gameOverModal.style.display = 'flex';
+        }
+
+        function resetGame() {
+            isPlaying = false;
+            questionCount = 0;
+            clearInterval(timerTotal);
+            if (timerQuestion) clearInterval(timerQuestion);
+            if (introTimeout) clearTimeout(introTimeout);
+            stopMusic();
+
+            totalTimeLeft = TOTAL_GAME_TIME_SECONDS;
+            questionTimeLeft = QUESTION_FULL_TIME;
+            
+            updateTotalTimerDisplay();
+            questionTimerEl.textContent = "--";
+            progressBar.style.width = '100%';
+            
+            displayArea.innerHTML = `
+                <h2 style="color: #666; font-size: 2.5rem; text-align: center; grid-column: 1 / -1; align-self: center; line-height: 1.6;">
+                    <span style="color: #d84315; font-size: 3rem; font-weight: 900;">🔥 尾牙神反應大考驗 🔥</span><br>
+                    拒絕當「慢半拍」！<br>
+                    考驗你的 <span style="background: #fff3e0; padding: 0 10px; border-radius: 10px;">動態視力</span> 與 <span style="background: #fff3e0; padding: 0 10px; border-radius: 10px;">嘴速極限</span><br>
+                    看到什麼唸什麼，絕不吃螺絲！
+                </h2>`;
+            displayArea.classList.remove('flash-effect');
+            
+            btnStart.style.display = 'block';
+            gameOverModal.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
